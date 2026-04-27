@@ -1,26 +1,110 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* ── Text / Content ── */
+  --color-content-primary: var(--color-gray-900);
+  --color-content-secondary: var(--color-gray-700);
+  --color-content-tertiary: var(--color-gray-500);
+  --color-content-muted: var(--color-gray-500);
+  --color-content-faint: var(--color-gray-400);
+  --color-content-inverse: var(--color-white);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* ── Surface ── */
+  --color-surface: var(--color-white);
+  --color-surface-subtle: var(--color-gray-50);
+  --color-surface-muted: var(--color-gray-100);
+  --color-surface-active: var(--color-gray-200);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* ── Edge (borders/dividers) ── */
+  --color-edge: var(--color-gray-200);
+  --color-edge-strong: var(--color-gray-300);
+
+  /* ── Overlay ── */
+  --color-overlay: rgb(0 0 0 / 0.5);
+
+  /* ── Interactive (primary actions) ── */
+  --color-interactive: var(--color-blue-600);
+  --color-interactive-hover: var(--color-blue-700);
+  --color-interactive-subtle: var(--color-blue-50);
+  --color-interactive-focus: var(--color-blue-500);
+
+  /* ── Destructive ── */
+  --color-destructive: var(--color-red-600);
+
+  /* ── Status registry — five-slot palette (subset from ric-app) ── */
+  --color-status-positive-bg: var(--color-green-100);
+  --color-status-positive-fg: var(--color-green-800);
+  --color-status-positive-accent: var(--color-green-600);
+  --color-status-neutral-bg: var(--color-blue-100);
+  --color-status-neutral-fg: var(--color-blue-800);
+  --color-status-neutral-accent: var(--color-blue-600);
+  --color-status-warning-bg: var(--color-amber-100);
+  --color-status-warning-fg: var(--color-amber-800);
+  --color-status-warning-accent: var(--color-amber-600);
+  --color-status-negative-bg: var(--color-red-100);
+  --color-status-negative-fg: var(--color-red-900);
+  --color-status-negative-accent: var(--color-red-700);
+  --color-status-absent-bg: var(--color-gray-100);
+  --color-status-absent-fg: var(--color-gray-600);
+  --color-status-absent-accent: var(--color-gray-500);
+
+  /* ── Badge pairs (bg + text) ── */
+  --color-badge-success-bg: var(--color-green-100);
+  --color-badge-success-text: var(--color-green-800);
+  --color-badge-info-bg: var(--color-blue-100);
+  --color-badge-info-text: var(--color-blue-800);
+  --color-badge-danger-bg: var(--color-red-100);
+  --color-badge-danger-text: var(--color-red-800);
+  --color-badge-warning-bg: var(--color-amber-100);
+  --color-badge-warning-text: var(--color-amber-800);
+  --color-badge-neutral-bg: var(--color-gray-100);
+  --color-badge-neutral-text: var(--color-gray-700);
+
+  /* ── Action / attention ── */
+  --color-action-bg: var(--color-blue-600);
+  --color-action-text: var(--color-white);
+  --color-action-hover: var(--color-blue-700);
+  --color-attention-bg: var(--color-amber-50);
+  --color-attention-text: var(--color-amber-900);
+  --color-attention-border: var(--color-amber-300);
+
+  /* ── Chrome pill tokens ── */
+  --color-chip-bg: var(--color-surface-muted);
+
+  /* ─── Typography — Font Family ───────────────────────────── */
+  --font-family-sans: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-family-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, monospace;
+
+  /* ─── Typography — Font Size ─────────────────────────────── */
+  --font-size-page-title: 22px;
+  --font-size-section-heading: 16px;
+  --font-size-subsection: 14px;
+  --font-size-body: 14px;
+  --font-size-body-sm: 13px;
+  --font-size-label: 11px;
+  --font-size-caption: 12px;
+
+  /* ─── Typography — Font Weight ───────────────────────────── */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ─── Typography — Spacing and Rhythm ────────────────────── */
+  --letter-spacing-label: 0.06em;
+  --letter-spacing-normal: 0em;
+  --line-height-prose: 1.55;
+  --line-height-tight: 1.3;
+  --line-height-normal: 1.5;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family-sans);
+  background: var(--color-surface-subtle);
+  color: var(--color-content-primary);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
