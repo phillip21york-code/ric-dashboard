@@ -2,7 +2,13 @@
 
 import { useDashboard } from '@/lib/useDashboard'
 import { DependencyBanner } from '@/components/DependencyBanner'
+import { MilestonePlaceholder } from '@/components/MilestonePlaceholder'
 import { ProjectColumn } from '@/components/ProjectColumn'
+import { InfraSection } from '@/components/InfraSection'
+import type { ProjectBlock } from '@/lib/types'
+
+const C_SUITE_PROJECTS = ['ric-core', 'ric-app', 'ric-cmo', 'ric-coo', 'ric-cro']
+const C_SUITE_HEAD = ['ric-core', 'ric-app']
 
 function formatLastUpdated(iso: string | undefined): string {
   if (!iso) return ''
@@ -12,9 +18,28 @@ function formatLastUpdated(iso: string | undefined): string {
   return `${mins}m ago`
 }
 
+function partitionProjects(
+  projects: Record<string, ProjectBlock>,
+): { cSuite: [string, ProjectBlock][]; infra: [string, ProjectBlock][] } {
+  const ids = Object.keys(projects)
+  const cSuiteIds = ids.filter(id => C_SUITE_PROJECTS.includes(id))
+  const infraIds = ids.filter(id => !C_SUITE_PROJECTS.includes(id))
+
+  const cSuiteSorted = [
+    ...C_SUITE_HEAD.filter(id => cSuiteIds.includes(id)),
+    ...cSuiteIds.filter(id => !C_SUITE_HEAD.includes(id)).sort(),
+  ]
+  const infraSorted = [...infraIds].sort()
+
+  return {
+    cSuite: cSuiteSorted.map(id => [id, projects[id]] as [string, ProjectBlock]),
+    infra: infraSorted.map(id => [id, projects[id]] as [string, ProjectBlock]),
+  }
+}
+
 export default function Home() {
   const { data, error, isLoading } = useDashboard()
-  const projectEntries = data ? Object.entries(data.projects) : []
+  const partitioned = data ? partitionProjects(data.projects) : { cSuite: [], infra: [] }
 
   return (
     <main className="min-h-screen p-6">
@@ -29,27 +54,54 @@ export default function Home() {
         </div>
       </header>
 
-      <DependencyBanner notes={data?.carry_notes ?? []} />
+      <div className="grid gap-3 md:grid-cols-2">
+        <section className="rounded-lg border border-edge bg-surface p-3">
+          <MilestonePlaceholder />
+        </section>
+        <section className="rounded-lg border border-edge bg-surface p-3">
+          <DependencyBanner notes={data?.carry_notes ?? []} />
+        </section>
+      </div>
 
-      <div className="mt-4 grid gap-4 grid-cols-[repeat(auto-fit,minmax(280px,1fr))]">
-        {data ? (
-          projectEntries.map(([id, project]) => (
+      <div className="mt-4">
+        <h2 className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-content-secondary">
+          Projects
+        </h2>
+        <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(280px,1fr))]">
+          {data ? (
+            partitioned.cSuite.map(([id, project]) => (
+              <ProjectColumn
+                key={id}
+                projectId={id}
+                project={project}
+                carryNotesIn={data.carry_notes.filter(n => n.to_project === id)}
+                carryNotesOut={data.carry_notes.filter(n => n.from_project === id)}
+              />
+            ))
+          ) : (
+            <>
+              <SkeletonColumn label="…" />
+              <SkeletonColumn label="…" />
+              <SkeletonColumn label="…" />
+            </>
+          )}
+        </div>
+      </div>
+
+      {data && partitioned.infra.length > 0 && (
+        <InfraSection title="Infrastructure" count={partitioned.infra.length}>
+          {partitioned.infra.map(([id, project]) => (
             <ProjectColumn
               key={id}
               projectId={id}
               project={project}
               carryNotesIn={data.carry_notes.filter(n => n.to_project === id)}
               carryNotesOut={data.carry_notes.filter(n => n.from_project === id)}
+              compact
             />
-          ))
-        ) : (
-          <>
-            <SkeletonColumn label="…" />
-            <SkeletonColumn label="…" />
-            <SkeletonColumn label="…" />
-          </>
-        )}
-      </div>
+          ))}
+        </InfraSection>
+      )}
     </main>
   )
 }

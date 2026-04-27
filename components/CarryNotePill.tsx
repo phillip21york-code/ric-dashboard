@@ -1,5 +1,6 @@
 import type { CarryNote } from '@/lib/types'
 import { cn } from '@/lib/cn'
+import { ageBorderClass } from '@/lib/urgency'
 
 const priorityDot: Record<string, string> = {
   urgent: 'bg-status-negative-accent',
@@ -19,8 +20,9 @@ export function CarryNotePill({
   counterparty: string
 }) {
   const dot = priorityDot[note.priority] ?? 'bg-status-neutral-accent'
+  const border = ageBorderClass(note.age_hours)
   return (
-    <div className="rounded-md border border-edge bg-surface px-2.5 py-2">
+    <div className={cn('rounded-md border bg-surface px-2.5 py-2', border)}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <span

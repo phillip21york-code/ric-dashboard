@@ -3,7 +3,7 @@ import { DependencyPill } from './DependencyPill'
 
 export function DependencyBanner({ notes }: { notes: CarryNote[] }) {
   return (
-    <section className="rounded-lg border border-edge bg-surface p-3">
+    <>
       <div className="mb-2 flex items-baseline gap-2">
         <h2 className="text-[11px] font-semibold uppercase tracking-[0.06em] text-content-secondary">
           Cross-project dependencies
@@ -19,6 +19,6 @@ export function DependencyBanner({ notes }: { notes: CarryNote[] }) {
           ))}
         </div>
       )}
-    </section>
+    </>
   )
 }

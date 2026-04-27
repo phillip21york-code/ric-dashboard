@@ -1,16 +1,9 @@
 import type { CarryNote } from '@/lib/types'
 import { cn } from '@/lib/cn'
-
-const priorityRing: Record<string, string> = {
-  urgent: 'border-status-negative-accent',
-  high: 'border-status-negative-accent',
-  normal: 'border-status-warning-accent',
-  medium: 'border-status-warning-accent',
-  low: 'border-edge-strong',
-}
+import { ageBorderClass } from '@/lib/urgency'
 
 export function DependencyPill({ note }: { note: CarryNote }) {
-  const ring = priorityRing[note.priority] ?? 'border-edge-strong'
+  const ring = ageBorderClass(note.age_hours)
   return (
     <div className={cn('shrink-0 rounded-full border bg-surface px-3 py-1.5', ring)}>
       <div className="flex items-center gap-2 font-mono text-[11px] text-content-secondary">
