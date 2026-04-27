@@ -11,8 +11,8 @@ interface SectionProps {
   children: ReactNode
 }
 
-export function Section({ title, count, defaultOpen = true, emptyLabel = 'Nothing here', children }: SectionProps) {
-  const [open, setOpen] = useState(defaultOpen)
+export function Section({ title, count, defaultOpen, emptyLabel = 'Nothing here', children }: SectionProps) {
+  const [open, setOpen] = useState(defaultOpen ?? count > 0)
 
   return (
     <section className="border-t border-edge first:border-t-0">

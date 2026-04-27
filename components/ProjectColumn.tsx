@@ -10,10 +10,33 @@ interface Props {
   compact?: boolean
 }
 
+const PHASE_MAX = 50
+const PHASE_MIN_BREAK = 40
+
+function truncatePhase(phase: string): string {
+  if (phase.length <= PHASE_MAX) return phase
+  const slice = phase.slice(0, PHASE_MAX)
+  const lastSpace = slice.lastIndexOf(' ')
+  if (lastSpace >= PHASE_MIN_BREAK) return `${slice.slice(0, lastSpace)}…`
+  return `${slice}…`
+}
+
+const DATE_RE = /\b(\d{4}-\d{2}-\d{2})\b/
+
+function extractUpdatedDate(project: ProjectBlock): string | null {
+  for (const field of [project.current_phase, project.last_completed_brief]) {
+    if (!field) continue
+    const m = field.match(DATE_RE)
+    if (m && m[1]) return m[1]
+  }
+  return null
+}
+
 export function ProjectColumn({ projectId, project, carryNotesIn, carryNotesOut, compact = false }: Props) {
   const carryTotal = carryNotesIn.length + carryNotesOut.length
   const phase = project.current_phase ?? '—'
-  const phaseTruncated = phase.length > 100 ? `${phase.slice(0, 100)}…` : phase
+  const phaseTruncated = truncatePhase(phase)
+  const updatedDate = extractUpdatedDate(project)
 
   if (compact) {
     return (
@@ -29,12 +52,18 @@ export function ProjectColumn({ projectId, project, carryNotesIn, carryNotesOut,
               </span>
             )}
           </div>
-          {project.last_completed_brief && (
-            <p className="text-[10px] uppercase tracking-[0.06em] text-content-tertiary">
-              last brief:{' '}
-              <span className="font-mono normal-case">{project.last_completed_brief}</span>
-            </p>
-          )}
+          <div className="flex items-baseline justify-between gap-2">
+            {project.last_completed_brief && (
+              <span className="font-mono text-[10px] text-content-tertiary truncate">
+                {project.last_completed_brief}
+              </span>
+            )}
+            {updatedDate && (
+              <span className="font-mono text-[10px] text-content-tertiary shrink-0">
+                Updated: {updatedDate}
+              </span>
+            )}
+          </div>
           {project.error && (
             <p className="text-[10px] text-status-negative-fg">
               state read failed: {project.error}
@@ -43,12 +72,7 @@ export function ProjectColumn({ projectId, project, carryNotesIn, carryNotesOut,
         </header>
 
         {carryTotal > 0 && (
-          <Section
-            title="Carry notes"
-            count={carryTotal}
-            emptyLabel="No open carry notes"
-            defaultOpen={false}
-          >
+          <Section title="Carry notes" count={carryTotal} emptyLabel="No open carry notes">
             {carryNotesIn.length > 0 && (
               <div className="flex flex-col gap-1.5">
                 <p className="text-[10px] uppercase tracking-[0.06em] text-content-tertiary">In</p>
@@ -88,9 +112,8 @@ export function ProjectColumn({ projectId, project, carryNotesIn, carryNotesOut,
           {phaseTruncated}
         </p>
         {project.last_completed_brief && (
-          <p className="text-[10px] uppercase tracking-[0.06em] text-content-tertiary">
-            last brief:{' '}
-            <span className="font-mono normal-case">{project.last_completed_brief}</span>
+          <p className="font-mono text-[10px] text-content-tertiary truncate">
+            {project.last_completed_brief}
           </p>
         )}
         {project.error && (
@@ -110,12 +133,7 @@ export function ProjectColumn({ projectId, project, carryNotesIn, carryNotesOut,
         {null}
       </Section>
 
-      <Section
-        title="Carry notes"
-        count={carryTotal}
-        emptyLabel="No open carry notes"
-        defaultOpen={false}
-      >
+      <Section title="Carry notes" count={carryTotal} emptyLabel="No open carry notes">
         {carryNotesIn.length > 0 && (
           <div className="flex flex-col gap-1.5">
             <p className="text-[10px] uppercase tracking-[0.06em] text-content-tertiary">In</p>
