@@ -34,10 +34,31 @@ export interface Workstream {
   updated_at: string
 }
 
+export interface MilestoneItem {
+  id: string
+  name: string
+  status: 'complete' | 'in_progress' | 'not_started'
+  blocked_by: string[]
+  target_date: string | null
+  notes: string | null
+}
+
+export interface MilestoneTier {
+  id: string
+  label: string
+  collapsed_default: boolean
+  items: MilestoneItem[]
+}
+
+export interface Milestones {
+  tiers: MilestoneTier[]
+}
+
 export interface DashboardData {
   generated_at: string
   projects: Record<string, ProjectBlock>
   carry_notes: CarryNote[]
   handoffs: Handoff[]
   workstreams: Workstream[]
+  milestones: Milestones
 }

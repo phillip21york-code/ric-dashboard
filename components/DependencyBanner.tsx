@@ -40,7 +40,7 @@ export function DependencyBanner({ notes }: { notes: CarryNote[] }) {
       {notes.length === 0 ? (
         <p className="text-xs italic text-content-tertiary">No open cross-project dependencies.</p>
       ) : (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 overflow-hidden">
           {visible.map(n => (
             <DependencyPill key={n.id} note={n} />
           ))}

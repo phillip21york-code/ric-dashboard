@@ -2,7 +2,7 @@
 
 import { useDashboard } from '@/lib/useDashboard'
 import { DependencyBanner } from '@/components/DependencyBanner'
-import { MilestonePlaceholder } from '@/components/MilestonePlaceholder'
+import { RoadmapPanel } from '@/components/RoadmapPanel'
 import { ProjectColumn } from '@/components/ProjectColumn'
 import { InfraSection } from '@/components/InfraSection'
 import type { ProjectBlock } from '@/lib/types'
@@ -56,7 +56,7 @@ export default function Home() {
 
       <div className="grid gap-3 md:grid-cols-2">
         <section className="rounded-lg border border-edge bg-surface p-3">
-          <MilestonePlaceholder />
+          <RoadmapPanel milestones={data?.milestones ?? { tiers: [] }} />
         </section>
         <section className="rounded-lg border border-edge bg-surface p-3">
           <DependencyBanner notes={data?.carry_notes ?? []} />
