@@ -14,11 +14,14 @@ function formatLastUpdated(iso: string | undefined): string {
 
 export default function Home() {
   const { data, error, isLoading } = useDashboard()
+  const projectEntries = data ? Object.entries(data.projects) : []
 
   return (
     <main className="min-h-screen p-6">
       <header className="mb-4 flex items-baseline justify-between">
-        <h1 className="text-[22px] font-semibold tracking-tight text-content-primary">RIC Dashboard</h1>
+        <h1 className="text-[22px] font-semibold tracking-tight text-content-primary">
+          RIC Dashboard
+        </h1>
         <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.06em] text-content-tertiary">
           {error && <span className="text-status-negative-fg">fetch error</span>}
           {isLoading && !data && <span>loading…</span>}
@@ -26,20 +29,24 @@ export default function Home() {
         </div>
       </header>
 
-      <DependencyBanner deps={data?.cross_project_dependencies ?? []} />
+      <DependencyBanner notes={data?.carry_notes ?? []} />
 
-      <div className="mt-4 grid grid-cols-3 gap-4">
+      <div className="mt-4 grid gap-4 grid-cols-[repeat(auto-fit,minmax(280px,1fr))]">
         {data ? (
-          <>
-            <ProjectColumn project={data.projects['ric-core']} />
-            <ProjectColumn project={data.projects['ric-app']} />
-            <ProjectColumn project={data.projects['cro']} />
-          </>
+          projectEntries.map(([id, project]) => (
+            <ProjectColumn
+              key={id}
+              projectId={id}
+              project={project}
+              carryNotesIn={data.carry_notes.filter(n => n.to_project === id)}
+              carryNotesOut={data.carry_notes.filter(n => n.from_project === id)}
+            />
+          ))
         ) : (
           <>
-            <SkeletonColumn label="ric-core" />
-            <SkeletonColumn label="ric-app" />
-            <SkeletonColumn label="CRO" />
+            <SkeletonColumn label="…" />
+            <SkeletonColumn label="…" />
+            <SkeletonColumn label="…" />
           </>
         )}
       </div>
